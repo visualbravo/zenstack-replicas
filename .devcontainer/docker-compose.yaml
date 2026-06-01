@@ -1,0 +1,16 @@
+name: zenstack-replicas
+
+networks:
+  workspace:
+    external: false
+
+services:
+  workspace:
+    container_name: zenstack-replicas-workspace
+    image: mcr.microsoft.com/devcontainers/javascript-node:20
+    volumes:
+      - ..:/workspace:cached
+    env_file: ./.env
+    command: sleep infinity
+    networks:
+      - workspace

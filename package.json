@@ -1,0 +1,92 @@
+{
+  "name": "@visualbravo/zenstack-replicas",
+  "version": "1.0.0",
+  "description": "Distribute read operations across different database replicas with the ZenStack ORM.",
+  "keywords": [
+    "database",
+    "orm",
+    "prisma",
+    "replicas",
+    "replication",
+    "typescript",
+    "zenstack"
+  ],
+  "homepage": "https://github.com/visualbravo/zenstack-replicas",
+  "bugs": {
+    "url": "https://github.com/visualbravo/zenstack-replicas/issues"
+  },
+  "license": "MIT",
+  "repository": "github:visualbravo/zenstack-replicas",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "@zenstack-replicas/source": "./src/index.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./plugin": {
+      "@zenstack-replicas/source": "./src/plugin.ts",
+      "import": "./dist/plugin.mjs",
+      "require": "./dist/plugin.cjs"
+    },
+    "./types": {
+      "@zenstack-replicas/source": "./src/types.ts",
+      "import": "./dist/types.mjs",
+      "require": "./dist/types.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "import": "./dist/index.mjs",
+        "require": "./dist/index.cjs"
+      },
+      "./plugin": {
+        "import": "./dist/plugin.mjs",
+        "require": "./dist/plugin.cjs"
+      },
+      "./types": {
+        "import": "./dist/types.mjs",
+        "require": "./dist/types.cjs"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "watch": "tsdown --watch",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix --fix-suggestions",
+    "format:fix": "oxfmt",
+    "zen:generate": "zen generate",
+    "test": "vitest run",
+    "test:watch": "vitest --watch"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "7.6.13",
+    "@types/bun": "1.3.14",
+    "@types/node": "20.19.6",
+    "@zenstackhq/cli": "^3.3.0",
+    "@zenstackhq/schema": "^3.3.0",
+    "better-sqlite3": "12.6.2",
+    "kysely": "0.28.8",
+    "oxfmt": "0.20.0",
+    "oxlint": "1.35.0",
+    "tsdown": "0.22.1",
+    "typescript": "5.9.3",
+    "unrun": "0.3.0",
+    "vitest": "4.0.17"
+  },
+  "peerDependencies": {
+    "@zenstackhq/orm": "^3.3.0"
+  },
+  "packageManager": "bun@1.3.14",
+  "zenstack": {
+    "schema": "./tests/schema/schema.zmodel",
+    "output": "./tests/schema"
+  }
+}

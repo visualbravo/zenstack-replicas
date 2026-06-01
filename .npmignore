@@ -1,0 +1,6 @@
+*
+!dist
+!dist/**/*
+!LICENSE
+!README.md
+dist/_virtual/rolldown_runtime.cjs
